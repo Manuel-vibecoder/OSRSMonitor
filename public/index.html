@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSRS Flip Monitor — Oportunidades en Mínimos Históricos</title>
+    <meta name="description"
+        content="Monitor de precios OSRS para encontrar ítems cerca de mínimos históricos y oportunidades de flipping.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cinzel:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header id="app-header">
+        <div class="header-content">
+            <div class="logo-group">
+                <div class="logo-icon">⚔️</div>
+                <div>
+                    <h1 class="logo-title">OSRS Flip Monitor</h1>
+                    <p class="logo-subtitle">Oportunidades en mínimos históricos</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="last-update" id="last-update">
+                    <span class="pulse-dot"></span>
+                    <span id="update-text">Cargando...</span>
+                </div>
+                <button class="btn-refresh" id="btn-refresh" title="Actualizar datos">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <polyline points="1 20 1 14 7 14"></polyline>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== STATS BAR ===== -->
+    <section id="stats-bar">
+        <div class="stats-content">
+            <div class="stat-card">
+                <span class="stat-value" id="stat-total">—</span>
+                <span class="stat-label">Ítems Analizados</span>
+            </div>
+            <div class="stat-card highlight">
+                <span class="stat-value" id="stat-opportunities">—</span>
+                <span class="stat-label">Oportunidades</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" id="stat-crashes">—</span>
+                <span class="stat-label">Crashes Detectados</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" id="stat-recovering">—</span>
+                <span class="stat-label">Recuperándose</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TAB NAVIGATION ===== -->
+    <nav id="tab-nav">
+        <div class="tab-nav-content">
+            <button class="tab-btn active" data-tab="opportunities" id="tab-opportunities">
+                <span class="tab-icon">🎯</span>
+                <span class="tab-label">Mínimos Históricos</span>
+                <span class="tab-count" id="tab-count-opportunities">0</span>
+            </button>
+            <button class="tab-btn" data-tab="profit" id="tab-profit">
+                <span class="tab-icon">💰</span>
+                <span class="tab-label">Profit por Slot</span>
+                <span class="tab-count" id="tab-count-profit">0</span>
+            </button>
+            <button class="tab-btn" data-tab="crash" id="tab-crash">
+                <span class="tab-icon">📉</span>
+                <span class="tab-label">Crash Detector</span>
+                <span class="tab-count" id="tab-count-crash">0</span>
+            </button>
+            <button class="tab-btn" data-tab="recovery" id="tab-recovery">
+                <span class="tab-icon">📈</span>
+                <span class="tab-label">Recuperándose</span>
+                <span class="tab-count" id="tab-count-recovery">0</span>
+            </button>
+            <div class="tab-divider"></div>
+            <button class="tab-btn tab-btn-watchlist" data-tab="watchlist" id="tab-watchlist">
+                <span class="tab-icon">⭐</span>
+                <span class="tab-label">Mi Watchlist</span>
+                <span class="tab-count" id="tab-count-watchlist">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== MAIN LAYOUT ===== -->
+    <main id="app-main">
+        <!-- Sidebar: Filters -->
+        <aside id="filters-panel">
+            <div class="filter-header">
+                <h2>Filtros</h2>
+                <button class="btn-text" id="btn-clear-filters">Limpiar</button>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Buscar ítem</label>
+                <div class="search-wrapper">
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="filter-search" placeholder="Abyssal whip, Bandos..." autocomplete="off">
+                </div>
+            </div>
+
+            <!-- Score slider (only for Opportunities tab) -->
+            <div class="filter-group" id="filter-group-score">
+                <label class="filter-label">Score mínimo</label>
+                <div class="range-wrapper">
+                    <input type="range" id="filter-score" min="0" max="100" value="50">
+                    <span class="range-value" id="filter-score-value">50</span>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Precio mínimo (gp)</label>
+                <input type="number" id="filter-price-min" class="input-field" placeholder="1000" value="1000">
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Precio máximo (gp)</label>
+                <input type="number" id="filter-price-max" class="input-field" placeholder="Sin límite">
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Volumen diario mínimo</label>
+                <input type="number" id="filter-volume" class="input-field" placeholder="100" value="100">
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Sólo miembros</label>
+                <div class="toggle-wrapper">
+                    <button class="toggle-btn active" data-value="all" id="filter-members-all">Todos</button>
+                    <button class="toggle-btn" data-value="members" id="filter-members-yes">Members</button>
+                    <button class="toggle-btn" data-value="f2p" id="filter-members-no">F2P</button>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Ordenar por</label>
+                <select id="filter-sort" class="input-field">
+                    <option value="default">Por defecto (del tab)</option>
+                    <option value="score-desc">Mejor oportunidad</option>
+                    <option value="profit-desc">Mayor profit/slot</option>
+                    <option value="price-desc">Precio (mayor)</option>
+                    <option value="price-asc">Precio (menor)</option>
+                    <option value="volume-desc">Volumen (mayor)</option>
+                    <option value="margin-desc">Margen % (mayor)</option>
+                    <option value="crash-desc">Mayor crash %</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- Main Content: Item Grid -->
+        <section id="items-section">
+            <!-- Tab description -->
+            <div id="tab-description" class="tab-description">
+                <p id="tab-desc-text"></p>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading-state" class="state-container">
+                <div class="loader-ring"></div>
+                <p class="state-text">Analizando el Grand Exchange...</p>
+                <p class="state-subtext">Buscando oportunidades en mínimos históricos</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-state" class="state-container hidden">
+                <div class="error-icon">⚠️</div>
+                <p class="state-text">Error al cargar datos</p>
+                <p class="state-subtext" id="error-message">Verifica que el servidor esté corriendo</p>
+                <button class="btn-primary" id="btn-retry">Reintentar</button>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="state-container hidden">
+                <div class="empty-icon">🔍</div>
+                <p class="state-text">Sin resultados</p>
+                <p class="state-subtext">Intenta ajustar los filtros para ver más oportunidades</p>
+            </div>
+
+            <!-- Items Grid -->
+            <div id="items-grid" class="items-grid hidden"></div>
+
+            <!-- Load More -->
+            <div id="load-more-container" class="hidden">
+                <button class="btn-secondary" id="btn-load-more">Cargar más ítems</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== ITEM DETAIL MODAL ===== -->
+    <div id="item-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+
+            <div class="modal-header">
+                <img id="modal-icon" class="modal-item-icon" src="" alt="">
+                <div>
+                    <h2 id="modal-name" class="modal-item-name"></h2>
+                    <p id="modal-examine" class="modal-item-examine"></p>
+                </div>
+                <div class="modal-score-badge" id="modal-score-badge">
+                    <span id="modal-score"></span>
+                </div>
+            </div>
+
+            <div class="modal-stats-grid">
+                <div class="modal-stat">
+                    <span class="modal-stat-label">Precio actual</span>
+                    <span class="modal-stat-value" id="modal-price"></span>
+                </div>
+                <div class="modal-stat">
+                    <span class="modal-stat-label">Mínimo 90d</span>
+                    <span class="modal-stat-value" id="modal-min"></span>
+                </div>
+                <div class="modal-stat">
+                    <span class="modal-stat-label">Máximo 90d</span>
+                    <span class="modal-stat-value" id="modal-max"></span>
+                </div>
+                <div class="modal-stat">
+                    <span class="modal-stat-label">Promedio 90d</span>
+                    <span class="modal-stat-value" id="modal-avg"></span>
+                </div>
+                <div class="modal-stat">
+                    <span class="modal-stat-label">Margen al promedio</span>
+                    <span class="modal-stat-value" id="modal-margin"></span>
+                </div>
+                <div class="modal-stat">
+                    <span class="modal-stat-label">Profit por Slot</span>
+                    <span class="modal-stat-value" id="modal-profit-slot"></span>
+                </div>
+                <div class="modal-stat">
+                    <span class="modal-stat-label">Buy Limit (4h)</span>
+                    <span class="modal-stat-value" id="modal-limit"></span>
+                </div>
+                <div class="modal-stat">
+                    <span class="modal-stat-label">Volumen diario</span>
+                    <span class="modal-stat-value" id="modal-volume"></span>
+                </div>
+            </div>
+
+            <div class="modal-chart-container">
+                <h3 class="modal-section-title">Precio histórico (90 días)</h3>
+                <div class="chart-wrapper">
+                    <canvas id="modal-chart"></canvas>
+                </div>
+                <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+            </div>
+
+            <div class="modal-analysis" id="modal-analysis"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/chart.js"></script>
+    <script src="js/analysis.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

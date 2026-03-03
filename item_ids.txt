@@ -1,0 +1,22 @@
+ID=29801 NAME=Amulet of rancour LIMIT=8
+ID=21018 NAME=Ancestral hat LIMIT=8
+ID=21024 NAME=Ancestral robe bottom LIMIT=8
+ID=21021 NAME=Ancestral robe top LIMIT=8
+ID=21049 NAME=Ancestral robes set LIMIT=5
+ID=22477 NAME=Avernic defender hilt LIMIT=8
+ID=31088 NAME=Avernic treads LIMIT=8
+ID=30825 NAME=Contract of oathplate acquisition LIMIT=50
+ID=30744 NAME=Oathplate armour set LIMIT=?
+ID=30753 NAME=Oathplate chest LIMIT=?
+ID=30750 NAME=Oathplate helm LIMIT=?
+ID=30756 NAME=Oathplate legs LIMIT=?
+ID=30765 NAME=Oathplate shards LIMIT=?
+ID=28338 NAME=Soulreaper axe LIMIT=?
+ID=31145 NAME=Torva armour set LIMIT=?
+ID=26382 NAME=Torva full helm LIMIT=8
+ID=26376 NAME=Torva full helm (damaged) LIMIT=8
+ID=26384 NAME=Torva platebody LIMIT=8
+ID=26378 NAME=Torva platebody (damaged) LIMIT=8
+ID=26386 NAME=Torva platelegs LIMIT=8
+ID=26380 NAME=Torva platelegs (damaged) LIMIT=8
+ID=28307 NAME=Ultor ring LIMIT=?
