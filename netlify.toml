@@ -1,0 +1,18 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/mapping"
+  to = "/.netlify/functions/mapping"
+  status = 200
+
+[[redirects]]
+  from = "/api/latest"
+  to = "/.netlify/functions/latest"
+  status = 200
+
+[[redirects]]
+  from = "/api/timeseries/*"
+  to = "/.netlify/functions/timeseries/:splat"
+  status = 200
